@@ -1,0 +1,45 @@
+---
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import LanguageSwitcher from './LanguageSwitcher.astro';
+import ThemeToggle from './ThemeToggle.astro';
+import { site } from '../data/site';
+import { ui, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang];
+const home = getRelativeLocaleUrl(lang);
+
+const links = [
+  { id: 'projects', label: t['nav.projects'], icon: 'M3 6h6l2 3h10v10H3z' },
+  { id: 'skills', label: t['nav.skills'], icon: 'M8 7l-5 5 5 5M16 7l5 5-5 5' },
+  { id: 'contact', label: t['nav.contact'], icon: 'M3 6h18v12H3zM3 7l9 7 9-7' },
+];
+---
+
+<header class="flex flex-wrap items-center gap-3 border-line px-4 py-4 max-lg:border-b sm:px-8 lg:sticky lg:top-0 lg:h-screen lg:w-72 lg:shrink-0 lg:flex-col lg:flex-nowrap lg:items-stretch lg:gap-8 lg:border-e lg:px-5 lg:py-8">
+  <a href={home} class="me-auto font-semibold hover:text-accent lg:px-3 lg:text-lg">{site.name[lang]}</a>
+
+  <nav aria-label={t['nav.label']} class="max-lg:order-last max-lg:w-full">
+    <ul class="flex gap-1 max-lg:-mx-3 lg:flex-col">
+      {links.map(({ id, label, icon }) => (
+        <li>
+          <a href={`${home}#${id}`} class="flex items-center gap-3 rounded-lg px-3 py-2 text-muted transition-colors hover:bg-surface hover:text-text">
+            <svg class="size-5 max-sm:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d={icon} />
+            </svg>
+            {label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+
+  <div class="flex items-center gap-3 lg:mt-auto lg:justify-between lg:px-3">
+    <LanguageSwitcher lang={lang} />
+    <ThemeToggle lang={lang} />
+  </div>
+</header>

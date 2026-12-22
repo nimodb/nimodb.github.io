@@ -10,6 +10,7 @@ export const defaultLang: Lang = 'en';
 export const langCodes = Object.keys(languages) as Lang[];
 
 const en = {
+  'nav.label': 'Main menu',
   'nav.projects': 'Projects',
   'nav.skills': 'Skills',
   'nav.contact': 'Contact',
@@ -20,6 +21,7 @@ const en = {
 type Strings = Record<keyof typeof en, string>;
 
 const de: Strings = {
+  'nav.label': 'Hauptmenü',
   'nav.projects': 'Projekte',
   'nav.skills': 'Kenntnisse',
   'nav.contact': 'Kontakt',
@@ -28,6 +30,7 @@ const de: Strings = {
 };
 
 const fa: Strings = {
+  'nav.label': 'منوی اصلی',
   'nav.projects': 'پروژه‌ها',
   'nav.skills': 'مهارت‌ها',
   'nav.contact': 'تماس',

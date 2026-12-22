@@ -6,4 +6,10 @@ const name: Record<Lang, string> = {
   fa: 'نیما سعادتی',
 };
 
-export const site = { name };
+const title: Record<Lang, string> = {
+  en: 'Applied Computer Science student',
+  de: 'Student der Angewandten Informatik',
+  fa: 'دانشجوی انفورماتیک کاربردی',
+};
+
+export const site = { name, title, photo: '/avatar.webp' };

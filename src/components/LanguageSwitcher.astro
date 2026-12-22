@@ -18,9 +18,13 @@ const path = pathWithoutLang(Astro.url.pathname);
           href={getRelativeLocaleUrl(code, path)}
           lang={code}
           hreflang={code}
+          aria-label={languages[code].label}
           aria-current={code === lang ? 'page' : undefined}
           class="text-muted transition-colors hover:text-accent aria-[current=page]:font-semibold aria-[current=page]:text-accent"
-        >{languages[code].label}</a>
+        >
+          <span class="sm:hidden">{code.toUpperCase()}</span>
+          <span class="max-sm:hidden">{languages[code].label}</span>
+        </a>
       </li>
     ))}
   </ul>

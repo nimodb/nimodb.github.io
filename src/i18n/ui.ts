@@ -14,6 +14,7 @@ const en = {
   'nav.skills': 'Skills',
   'nav.contact': 'Contact',
   'switcher.label': 'Language',
+  'theme.toggle': 'Switch between light and dark mode',
 };
 
 type Strings = Record<keyof typeof en, string>;
@@ -23,6 +24,7 @@ const de: Strings = {
   'nav.skills': 'Kenntnisse',
   'nav.contact': 'Kontakt',
   'switcher.label': 'Sprache',
+  'theme.toggle': 'Zwischen hellem und dunklem Modus wechseln',
 };
 
 const fa: Strings = {
@@ -30,6 +32,7 @@ const fa: Strings = {
   'nav.skills': 'مهارت‌ها',
   'nav.contact': 'تماس',
   'switcher.label': 'زبان',
+  'theme.toggle': 'تغییر حالت روشن و تیره',
 };
 
 export const ui: Record<Lang, Strings> = { en, de, fa };

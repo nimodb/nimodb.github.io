@@ -1,6 +1,9 @@
 ---
-import { getAbsoluteLocaleUrl } from 'astro:i18n';
+import '../styles/global.css';
+import { getAbsoluteLocaleUrl, getRelativeLocaleUrl } from 'astro:i18n';
 import LanguageSwitcher from '../components/LanguageSwitcher.astro';
+import ThemeToggle from '../components/ThemeToggle.astro';
+import { site } from '../data/site';
 import { defaultLang, langCodes, languages, pathWithoutLang, type Lang } from '../i18n/ui';
 
 interface Props {
@@ -17,6 +20,11 @@ const path = pathWithoutLang(Astro.url.pathname);
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
+    <script is:inline>
+      const saved = localStorage.getItem('theme');
+      const systemDark = matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.dataset.theme = saved ?? (systemDark ? 'dark' : 'light');
+    </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="canonical" href={getAbsoluteLocaleUrl(lang, path)} />
     {langCodes.map((code) => (
@@ -25,11 +33,15 @@ const path = pathWithoutLang(Astro.url.pathname);
     <link rel="alternate" hreflang="x-default" href={getAbsoluteLocaleUrl(defaultLang, path)} />
     <title>{title}</title>
   </head>
-  <body>
-    <header>
-      <LanguageSwitcher lang={lang} />
+  <body class="min-h-screen bg-bg text-text antialiased">
+    <header class="border-b border-line">
+      <div class="mx-auto flex max-w-5xl flex-wrap items-center gap-x-3 gap-y-3 px-4 py-4 sm:gap-x-6 sm:px-6">
+        <a href={getRelativeLocaleUrl(lang)} class="me-auto font-semibold hover:text-accent">{site.name[lang]}</a>
+        <LanguageSwitcher lang={lang} />
+        <ThemeToggle lang={lang} />
+      </div>
     </header>
-    <main>
+    <main class="mx-auto max-w-5xl px-4 py-16 sm:px-6 sm:py-24">
       <slot />
     </main>
   </body>

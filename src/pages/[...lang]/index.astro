@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { site } from '../../data/site';
 import { defaultLang, langCodes, ui } from '../../i18n/ui';
 
 export function getStaticPaths() {
@@ -11,13 +12,16 @@ export function getStaticPaths() {
 
 const { lang } = Astro.props;
 const t = ui[lang];
+const cards = [t['nav.projects'], t['nav.skills'], t['nav.contact']];
 ---
 
-<BaseLayout lang={lang} title="Nima Saadati">
-  <h1>Nima Saadati</h1>
-  <ul>
-    <li>{t['nav.projects']}</li>
-    <li>{t['nav.skills']}</li>
-    <li>{t['nav.contact']}</li>
+<BaseLayout lang={lang} title={site.name[lang]}>
+  <h1 class="text-4xl font-bold sm:text-6xl">{site.name[lang]}</h1>
+  <ul class="mt-12 grid gap-4 sm:grid-cols-3">
+    {cards.map((card) => (
+      <li class="rounded-2xl border border-line bg-surface p-6 font-medium transition-colors first:sm:col-span-2 first:sm:row-span-2 hover:border-accent">
+        {card}
+      </li>
+    ))}
   </ul>
 </BaseLayout>

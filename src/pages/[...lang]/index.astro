@@ -1,6 +1,7 @@
 ---
 import Education from '../../components/Education.astro';
 import Section from '../../components/Section.astro';
+import Skills from '../../components/Skills.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { site } from '../../data/site';
 import { defaultLang, langCodes, ui } from '../../i18n/ui';
@@ -20,7 +21,7 @@ const box = 'h-40 rounded-2xl border border-line bg-surface';
 <BaseLayout lang={lang} title={site.name[lang]}>
   <h1 class="text-4xl font-bold sm:text-6xl">{site.name[lang]}</h1>
   <Section id="projects" title={t['nav.projects']}><div class={box}></div></Section>
-  <Section id="skills" title={t['nav.skills']}><div class={box}></div></Section>
+  <Skills lang={lang} />
   <Education lang={lang} />
   <Section id="contact" title={t['nav.contact']}><div class={box}></div></Section>
 </BaseLayout>

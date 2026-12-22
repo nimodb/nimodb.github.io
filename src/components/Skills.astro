@@ -1,0 +1,49 @@
+---
+import { getCollection } from 'astro:content';
+import Section from './Section.astro';
+import { ui, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang];
+const groups = (await getCollection('skills')).sort((a, b) => a.data.order - b.data.order);
+const languages = (await getCollection('languages')).sort((a, b) => a.data.order - b.data.order);
+const card = 'rounded-2xl border border-line bg-surface p-5';
+---
+
+<Section id="skills" title={t['nav.skills']}>
+  <div class="grid gap-4 sm:grid-cols-2">
+    {groups.map(({ data }) => (
+      <div class={`${card} sm:first:col-span-2`}>
+        <h3 class="font-semibold">{data.title[lang]}</h3>
+        <ul class="mt-4 flex flex-wrap gap-2">
+          {data.items.map(({ name, level }) => (
+            <li
+              class:list={[
+                'rounded-lg border px-3 py-1 text-sm',
+                level === 'learning' ? 'border-dashed border-muted text-muted' : 'border-line bg-bg',
+              ]}
+            >
+              <bdi>{name[lang]}</bdi>
+              {level === 'learning' && <span class="text-xs"> ({t['skills.learning']})</span>}
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </div>
+
+  <h3 class="mt-10 text-lg font-semibold">{t['skills.languages']}</h3>
+  <ul class="mt-4 grid gap-4 sm:grid-cols-3">
+    {languages.map(({ data }) => (
+      <li class={card}>
+        <p class="font-semibold">{data.name[lang]}</p>
+        <p class="mt-1 text-accent"><bdi>{data.level[lang]}</bdi></p>
+        {data.certificate && <p class="mt-1 text-sm text-muted">{data.certificate[lang]}</p>}
+      </li>
+    ))}
+  </ul>
+</Section>

@@ -1,0 +1,149 @@
+- id: "programming-languages"
+  order: 1
+  title:
+    en: "Programming languages"
+    de: "Programmiersprachen"
+    fa: "زبان‌های برنامه‌نویسی"
+  items:
+    - name:
+        en: "Python"
+        de: "Python"
+        fa: "Python"
+      level: used
+    - name:
+        en: "SQL"
+        de: "SQL"
+        fa: "SQL"
+      level: used
+    - name:
+        en: "JavaScript"
+        de: "JavaScript"
+        fa: "JavaScript"
+      level: used
+    - name:
+        en: "Bash"
+        de: "Bash"
+        fa: "Bash"
+      level: used
+    - name:
+        en: "Rust"
+        de: "Rust"
+        fa: "Rust"
+      level: learning
+    - name:
+        en: "Dart"
+        de: "Dart"
+        fa: "Dart"
+      level: learning
+
+- id: "backend"
+  order: 2
+  title:
+    en: "Backend"
+    de: "Backend"
+    fa: "بک‌اند"
+  items:
+    - name:
+        en: "Django"
+        de: "Django"
+        fa: "Django"
+      level: used
+    - name:
+        en: "REST APIs"
+        de: "REST-APIs"
+        fa: "REST API"
+      level: used
+    - name:
+        en: "Django Channels"
+        de: "Django Channels"
+        fa: "Django Channels"
+      level: used
+    - name:
+        en: "Celery"
+        de: "Celery"
+        fa: "Celery"
+      level: used
+
+- id: "databases-and-data"
+  order: 3
+  title:
+    en: "Databases and data"
+    de: "Datenbanken und Daten"
+    fa: "پایگاه داده و داده‌ها"
+  items:
+    - name:
+        en: "PostgreSQL"
+        de: "PostgreSQL"
+        fa: "PostgreSQL"
+      level: used
+    - name:
+        en: "Redis"
+        de: "Redis"
+        fa: "Redis"
+      level: used
+    - name:
+        en: "Pandas"
+        de: "Pandas"
+        fa: "Pandas"
+      level: used
+    - name:
+        en: "Scrapy"
+        de: "Scrapy"
+        fa: "Scrapy"
+      level: used
+
+- id: "linux-servers-and-cloud"
+  order: 4
+  title:
+    en: "Linux, servers and cloud"
+    de: "Linux, Server und Cloud"
+    fa: "لینوکس، سرور و فضای ابری"
+  items:
+    - name:
+        en: "Linux (Ubuntu)"
+        de: "Linux (Ubuntu)"
+        fa: "Linux (Ubuntu)"
+      level: used
+    - name:
+        en: "Nginx"
+        de: "Nginx"
+        fa: "Nginx"
+      level: used
+    - name:
+        en: "AWS"
+        de: "AWS"
+        fa: "AWS"
+      level: used
+
+- id: "web-and-tools"
+  order: 5
+  title:
+    en: "Web and tools"
+    de: "Web und Werkzeuge"
+    fa: "وب و ابزارها"
+  items:
+    - name:
+        en: "Git"
+        de: "Git"
+        fa: "Git"
+      level: used
+    - name:
+        en: "HTML"
+        de: "HTML"
+        fa: "HTML"
+      level: used
+    - name:
+        en: "CSS"
+        de: "CSS"
+        fa: "CSS"
+      level: used
+    - name:
+        en: "HTMX"
+        de: "HTMX"
+        fa: "HTMX"
+      level: used
+    - name:
+        en: "Flutter"
+        de: "Flutter"
+        fa: "Flutter"
+      level: learning

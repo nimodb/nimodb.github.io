@@ -1,0 +1,38 @@
+- id: "persian"
+  order: 1
+  name:
+    en: "Persian"
+    de: "Persisch"
+    fa: "فارسی"
+  level:
+    en: "Native"
+    de: "Muttersprache"
+    fa: "زبان مادری"
+  certificate: null
+
+- id: "german"
+  order: 2
+  name:
+    en: "German"
+    de: "Deutsch"
+    fa: "آلمانی"
+  level:
+    en: "DSH-2"
+    de: "DSH-2"
+    fa: "DSH-2"
+  certificate:
+    en: "German language exam for university admission, 2026"
+    de: "Deutsche Sprachprüfung für den Hochschulzugang, 2026"
+    fa: "آزمون زبان آلمانی برای ورود به دانشگاه، ۲۰۲۶"
+
+- id: "english"
+  order: 3
+  name:
+    en: "English"
+    de: "Englisch"
+    fa: "انگلیسی"
+  level:
+    en: "B2"
+    de: "B2"
+    fa: "B2"
+  certificate: null

@@ -17,6 +17,7 @@ const links = [
   { id: 'projects', label: t['nav.projects'], icon: 'M3 6h6l2 3h10v10H3z' },
   { id: 'skills', label: t['nav.skills'], icon: 'M8 7l-5 5 5 5M16 7l5 5-5 5' },
   { id: 'contact', label: t['nav.contact'], icon: 'M3 6h18v12H3zM3 7l9 7 9-7' },
+  { id: 'education', label: t['nav.education'], icon: 'M2 9l10-5 10 5-10 5zM6 11v5c3 3 9 3 12 0v-5' },
 ];
 ---
 
@@ -30,10 +31,10 @@ const links = [
   </a>
 
   <nav aria-label={t['nav.label']} class="max-lg:order-last max-lg:w-full">
-    <ul class="flex gap-1 max-lg:-mx-3 lg:flex-col">
+    <ul class="flex gap-1 max-lg:-mx-2 sm:max-lg:-mx-3 lg:flex-col">
       {links.map(({ id, label, icon }) => (
         <li>
-          <a href={`${home}#${id}`} class="flex items-center gap-3 rounded-lg px-3 py-2 text-muted transition-colors hover:bg-surface hover:text-text">
+          <a href={`${home}#${id}`} class="flex items-center gap-3 rounded-lg px-2 py-2 text-sm text-muted transition-colors hover:bg-surface hover:text-text sm:px-3 sm:text-base">
             <svg class="size-5 max-sm:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d={icon} />
             </svg>

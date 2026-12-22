@@ -1,4 +1,6 @@
 ---
+import Education from '../../components/Education.astro';
+import Section from '../../components/Section.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { site } from '../../data/site';
 import { defaultLang, langCodes, ui } from '../../i18n/ui';
@@ -12,19 +14,13 @@ export function getStaticPaths() {
 
 const { lang } = Astro.props;
 const t = ui[lang];
-const sections = [
-  { id: 'projects', title: t['nav.projects'] },
-  { id: 'skills', title: t['nav.skills'] },
-  { id: 'contact', title: t['nav.contact'] },
-];
+const box = 'h-40 rounded-2xl border border-line bg-surface';
 ---
 
 <BaseLayout lang={lang} title={site.name[lang]}>
   <h1 class="text-4xl font-bold sm:text-6xl">{site.name[lang]}</h1>
-  {sections.map(({ id, title }) => (
-    <section id={id} class="scroll-mt-8 pt-16">
-      <h2 class="text-2xl font-semibold">{title}</h2>
-      <div class="mt-6 h-40 rounded-2xl border border-line bg-surface transition-colors hover:border-accent"></div>
-    </section>
-  ))}
+  <Section id="projects" title={t['nav.projects']}><div class={box}></div></Section>
+  <Section id="skills" title={t['nav.skills']}><div class={box}></div></Section>
+  <Education lang={lang} />
+  <Section id="contact" title={t['nav.contact']}><div class={box}></div></Section>
 </BaseLayout>

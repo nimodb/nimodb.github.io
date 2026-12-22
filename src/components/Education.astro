@@ -1,0 +1,45 @@
+---
+import { getCollection } from 'astro:content';
+import Section from './Section.astro';
+import { formatRange } from '../i18n/date';
+import { ui, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const entries = (await getCollection('education')).sort((a, b) => b.data.start.localeCompare(a.data.start));
+---
+
+<Section id="education" title={ui[lang]['nav.education']}>
+  <ol class="ms-1.5 space-y-12 border-s border-line">
+    {entries.map(({ data }) => (
+      <li class="relative ps-7">
+        <span
+          class:list={[
+            'absolute -start-1.5 top-1.5 size-3 rounded-full border-2',
+            data.status === 'current' ? 'border-accent bg-accent' : 'border-muted bg-bg',
+          ]}
+          aria-hidden="true"
+        />
+        <p class="text-sm text-muted">{formatRange(data.start, data.end, lang)}</p>
+        <h3 class="mt-1 text-lg font-semibold">{data.degree[lang]}</h3>
+        <p class="mt-1 text-muted">
+          {data.url ? <a href={data.url} class="underline hover:text-accent">{data.institution[lang]}</a> : data.institution[lang]}
+          <span aria-hidden="true"> · </span>
+          {data.location[lang]}
+        </p>
+        {data.summary && <p class="mt-3">{data.summary[lang]}</p>}
+        {data.grade && <p class="mt-1 text-muted">{data.grade}</p>}
+        {data.focus[lang].length > 0 && (
+          <ul class="mt-4 flex flex-wrap gap-2">
+            {data.focus[lang].map((item) => (
+              <li class="rounded-lg border border-line bg-surface px-3 py-1 text-sm">{item}</li>
+            ))}
+          </ul>
+        )}
+      </li>
+    ))}
+  </ol>
+</Section>

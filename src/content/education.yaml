@@ -1,0 +1,107 @@
+- id: "tu-dresden-applied-computer-science"
+  start: "2026-10"
+  end: null
+  status: current
+  url: null
+  grade: null
+  institution:
+    en: "TU Dresden"
+    de: "Technische Universität Dresden"
+    fa: "دانشگاه فنی درسدن"
+  location:
+    en: "Dresden, Germany"
+    de: "Dresden, Deutschland"
+    fa: "درسدن، آلمان"
+  degree:
+    en: "B.Sc. Angewandte Informatik (Applied Computer Science), specialisation in Medical Informatics"
+    de: "B.Sc. Angewandte Informatik, Vertiefungsrichtung Medizinische Informatik"
+    fa: "کارشناسی انفورماتیک کاربردی (Angewandte Informatik)، گرایش انفورماتیک پزشکی"
+  summary:
+    en: "Started in the winter semester 2026/27. The semester modules are taught and examined in German."
+    de: "Beginn im Wintersemester 2026/27. Die Module des Semesters werden auf Deutsch unterrichtet und geprüft."
+    fa: "شروع در ترم زمستانی ۲۰۲۶/۲۷. تدریس و امتحان درس‌های ترم به زبان آلمانی است."
+  focus:
+    en:
+      - "Programming with Rust"
+      - "Linear algebra and analysis"
+      - "Fundamentals of computer engineering"
+      - "Fundamentals of human-computer interaction"
+    de:
+      - "Programmierung mit Rust"
+      - "Lineare Algebra und Analysis"
+      - "Grundlagen der Technischen Informatik"
+      - "Grundlagen der Mensch-Computer-Interaktion"
+    fa:
+      - "برنامه‌نویسی با Rust"
+      - "جبر خطی و آنالیز"
+      - "مبانی مهندسی کامپیوتر"
+      - "مبانی تعامل انسان و کامپیوتر"
+
+- id: "tu-dresden-propaedeutikum"
+  start: "2026-03"
+  end: "2026-09"
+  status: completed
+  url: null
+  grade: null
+  institution:
+    en: "TU Dresden"
+    de: "Technische Universität Dresden"
+    fa: "دانشگاه فنی درسدن"
+  location:
+    en: "Dresden, Germany"
+    de: "Dresden, Deutschland"
+    fa: "درسدن، آلمان"
+  degree:
+    en: "Propädeutikum (preparatory course for the DSH German language exam)"
+    de: "Propädeutikum (Vorbereitung auf die Sprachprüfung DSH)"
+    fa: "دوره‌ی Propädeutikum (آمادگی برای آزمون زبان آلمانی DSH)"
+  summary:
+    en: "TU Dresden's own course to prepare for the DSH exam."
+    de: "Kurs der TU Dresden zur Vorbereitung auf die DSH-Prüfung."
+    fa: "دوره‌ی خود دانشگاه فنی درسدن برای آمادگی آزمون DSH."
+  focus:
+    en: []
+    de: []
+    fa: []
+
+- id: "azad-university-biomedical-engineering"
+  start: "2016-09"
+  end: "2019-06"
+  status: not-completed
+  url: null
+  grade: null
+  institution:
+    en: "Azad University, South Tehran Branch"
+    de: "Azad (Freie) Universität, Fakultät Teheran-Süd"
+    fa: "دانشگاه آزاد، واحد تهران جنوب"
+  location:
+    en: "Tehran, Iran"
+    de: "Teheran, Iran"
+    fa: "تهران، ایران"
+  degree:
+    en: "B.Sc. Biomedical Engineering, specialisation in bioelectrics"
+    de: "B.Sc. Mediziningenieurwesen, Vertiefungsrichtung Bioelektrik"
+    fa: "کارشناسی مهندسی پزشکی، گرایش بیوالکتریک"
+  summary:
+    # en: "Six semesters of study. Paused in 2019, no degree awarded."
+    # de: "Sechs Semester Studium. 2019 pausiert, ohne Abschluss."
+    # fa: "شش ترم تحصیل. در سال ۲۰۱۹ متوقف شد و مدرکی صادر نشده است."
+  focus:
+    en:
+      - "Programming in C++"
+      - "Medical information technology"
+      - "Computational intelligence"
+      - "Signals and systems"
+      - "Electronics"
+    de:
+      - "Programmierung in C++"
+      - "Medizinische Informationstechnik"
+      - "Computational Intelligence"
+      - "Signale und Systeme"
+      - "Elektronik"
+    fa:
+      - "برنامه‌نویسی با C++"
+      - "فناوری اطلاعات پزشکی"
+      - "هوش محاسباتی"
+      - "سیگنال‌ها و سیستم‌ها"
+      - "الکترونیک"

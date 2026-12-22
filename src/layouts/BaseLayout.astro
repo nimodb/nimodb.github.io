@@ -23,7 +23,9 @@ const path = pathWithoutLang(Astro.url.pathname);
       const systemDark = matchMedia('(prefers-color-scheme: dark)').matches;
       document.documentElement.dataset.theme = saved ?? (systemDark ? 'dark' : 'light');
     </script>
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-light.png" media="(prefers-color-scheme: light)" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-dark.png" media="(prefers-color-scheme: dark)" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="canonical" href={getAbsoluteLocaleUrl(lang, path)} />
     {langCodes.map((code) => (
       <link rel="alternate" hreflang={code} href={getAbsoluteLocaleUrl(code, path)} />

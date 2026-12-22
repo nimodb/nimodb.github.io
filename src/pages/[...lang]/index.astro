@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { defaultLang, langCodes, ui } from '../../i18n/ui';
+
+export function getStaticPaths() {
+  return langCodes.map((lang) => ({
+    params: { lang: lang === defaultLang ? undefined : lang },
+    props: { lang },
+  }));
+}
+
+const { lang } = Astro.props;
+const t = ui[lang];
+---
+
+<BaseLayout lang={lang} title="Nima Saadati">
+  <h1>Nima Saadati</h1>
+  <ul>
+    <li>{t['nav.projects']}</li>
+    <li>{t['nav.skills']}</li>
+    <li>{t['nav.contact']}</li>
+  </ul>
+</BaseLayout>

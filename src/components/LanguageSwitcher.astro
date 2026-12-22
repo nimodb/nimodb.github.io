@@ -1,0 +1,40 @@
+---
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import { langCodes, languages, pathWithoutLang, ui, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const path = pathWithoutLang(Astro.url.pathname);
+---
+
+<nav aria-label={ui[lang]['switcher.label']}>
+  <ul>
+    {langCodes.map((code) => (
+      <li>
+        <a
+          href={getRelativeLocaleUrl(code, path)}
+          lang={code}
+          hreflang={code}
+          aria-current={code === lang ? 'page' : undefined}
+        >{languages[code].label}</a>
+      </li>
+    ))}
+  </ul>
+</nav>
+
+<style>
+  ul {
+    display: flex;
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  a[aria-current='page'] {
+    font-weight: bold;
+  }
+</style>

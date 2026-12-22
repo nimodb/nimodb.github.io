@@ -1,0 +1,36 @@
+---
+import { getAbsoluteLocaleUrl } from 'astro:i18n';
+import LanguageSwitcher from '../components/LanguageSwitcher.astro';
+import { defaultLang, langCodes, languages, pathWithoutLang, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  title: string;
+}
+
+const { lang, title } = Astro.props;
+const path = pathWithoutLang(Astro.url.pathname);
+---
+
+<!doctype html>
+<html lang={lang} dir={languages[lang].dir}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={getAbsoluteLocaleUrl(lang, path)} />
+    {langCodes.map((code) => (
+      <link rel="alternate" hreflang={code} href={getAbsoluteLocaleUrl(code, path)} />
+    ))}
+    <link rel="alternate" hreflang="x-default" href={getAbsoluteLocaleUrl(defaultLang, path)} />
+    <title>{title}</title>
+  </head>
+  <body>
+    <header>
+      <LanguageSwitcher lang={lang} />
+    </header>
+    <main>
+      <slot />
+    </main>
+  </body>
+</html>

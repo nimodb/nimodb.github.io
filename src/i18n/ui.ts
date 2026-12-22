@@ -1,0 +1,42 @@
+export const languages = {
+  en: { label: 'English', dir: 'ltr' },
+  de: { label: 'Deutsch', dir: 'ltr' },
+  fa: { label: 'فارسی', dir: 'rtl' },
+} as const;
+
+export type Lang = keyof typeof languages;
+
+export const defaultLang: Lang = 'en';
+export const langCodes = Object.keys(languages) as Lang[];
+
+const en = {
+  'nav.projects': 'Projects',
+  'nav.skills': 'Skills',
+  'nav.contact': 'Contact',
+  'switcher.label': 'Language',
+};
+
+type Strings = Record<keyof typeof en, string>;
+
+const de: Strings = {
+  'nav.projects': 'Projekte',
+  'nav.skills': 'Kenntnisse',
+  'nav.contact': 'Kontakt',
+  'switcher.label': 'Sprache',
+};
+
+const fa: Strings = {
+  'nav.projects': 'پروژه‌ها',
+  'nav.skills': 'مهارت‌ها',
+  'nav.contact': 'تماس',
+  'switcher.label': 'زبان',
+};
+
+export const ui: Record<Lang, Strings> = { en, de, fa };
+
+// '/de/projects/' -> 'projects/', '/projects/' -> 'projects/'
+export function pathWithoutLang(pathname: string): string {
+  const parts = pathname.split('/').filter(Boolean);
+  if (langCodes.includes(parts[0] as Lang)) parts.shift();
+  return parts.length ? parts.join('/') + '/' : '';
+}

@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import Section from './Section.astro';
+import SkillIcon from './SkillIcon.astro';
 import { ui, type Lang } from '../i18n/ui';
 
 interface Props {
@@ -9,6 +10,7 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = ui[lang];
+const showLanguages = false;
 const groups = (await getCollection('skills')).sort((a, b) => a.data.order - b.data.order);
 const languages = (await getCollection('languages')).sort((a, b) => a.data.order - b.data.order);
 const card = 'rounded-2xl border border-line bg-surface p-5';
@@ -17,18 +19,19 @@ const card = 'rounded-2xl border border-line bg-surface p-5';
 <Section id="skills" title={t['nav.skills']}>
   <div class="grid gap-4 sm:grid-cols-2">
     {groups.map(({ data }) => (
-      <div class={`${card} sm:first:col-span-2`}>
+      <div class:list={[card, groups.length % 2 === 1 && 'sm:first:col-span-2']}>
         <h3 class="font-semibold">{data.title[lang]}</h3>
         <ul class="mt-4 flex flex-wrap gap-2">
-          {data.items.map(({ name, level }) => (
+          {data.items.map(({ name, icon, level }) => (
             <li
               class:list={[
-                'rounded-lg border px-3 py-1 text-sm',
+                'flex items-center gap-2 rounded-lg border px-3 py-1.5 text-sm',
                 level === 'learning' ? 'border-dashed border-muted text-muted' : 'border-line bg-bg',
               ]}
             >
+              {icon && <SkillIcon name={icon} />}
               <bdi>{name[lang]}</bdi>
-              {level === 'learning' && <span class="text-xs"> ({t['skills.learning']})</span>}
+              {level === 'learning' && <span class="text-xs">({t['skills.learning']})</span>}
             </li>
           ))}
         </ul>
@@ -36,14 +39,18 @@ const card = 'rounded-2xl border border-line bg-surface p-5';
     ))}
   </div>
 
-  <h3 class="mt-10 text-lg font-semibold">{t['skills.languages']}</h3>
-  <ul class="mt-4 grid gap-4 sm:grid-cols-3">
-    {languages.map(({ data }) => (
-      <li class={card}>
-        <p class="font-semibold">{data.name[lang]}</p>
-        <p class="mt-1 text-accent"><bdi>{data.level[lang]}</bdi></p>
-        {data.certificate && <p class="mt-1 text-sm text-muted">{data.certificate[lang]}</p>}
-      </li>
-    ))}
-  </ul>
+  {showLanguages && (
+    <>
+      <h3 class="mt-10 text-lg font-semibold">{t['skills.languages']}</h3>
+      <ul class="mt-4 grid gap-4 sm:grid-cols-3">
+        {languages.map(({ data }) => (
+          <li class={card}>
+            <p class="font-semibold">{data.name[lang]}</p>
+            <p class="mt-1 text-accent"><bdi>{data.level[lang]}</bdi></p>
+            {data.certificate && <p class="mt-1 text-sm text-muted">{data.certificate[lang]}</p>}
+          </li>
+        ))}
+      </ul>
+    </>
+  )}
 </Section>

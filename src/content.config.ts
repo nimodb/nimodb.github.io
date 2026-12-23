@@ -27,7 +27,13 @@ const skills = defineCollection({
   schema: z.object({
     order: z.number(),
     title: text,
-    items: z.array(z.object({ name: text, level: z.enum(['used', 'learning']) })),
+    items: z.array(
+      z.object({
+        name: text,
+        icon: z.string().optional(),
+        level: z.enum(['used', 'learning']),
+      }),
+    ),
   }),
 });
 

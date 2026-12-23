@@ -28,6 +28,7 @@ const en = {
   'contact.hint': 'The button opens your email app with the message filled in. This website stores nothing.',
   'switcher.label': 'Language',
   'theme.toggle': 'Switch between light and dark mode',
+  'snow.toggle': 'Turn snow on or off',
 };
 
 type Strings = Record<keyof typeof en, string>;
@@ -51,6 +52,7 @@ const de: Strings = {
   'contact.hint': 'Die Schaltfläche öffnet Ihr E-Mail-Programm mit der fertigen Nachricht. Diese Website speichert nichts.',
   'switcher.label': 'Sprache',
   'theme.toggle': 'Zwischen hellem und dunklem Modus wechseln',
+  'snow.toggle': 'Schnee ein- oder ausschalten',
 };
 
 const fa: Strings = {
@@ -72,6 +74,7 @@ const fa: Strings = {
   'contact.hint': 'این دکمه برنامه‌ی ایمیل شما را با متن آماده باز می‌کند. این وب‌سایت چیزی ذخیره نمی‌کند.',
   'switcher.label': 'زبان',
   'theme.toggle': 'تغییر حالت روشن و تیره',
+  'snow.toggle': 'روشن یا خاموش کردن برف',
 };
 
 export const ui: Record<Lang, Strings> = { en, de, fa };

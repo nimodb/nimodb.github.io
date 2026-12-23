@@ -1,6 +1,7 @@
 ---
 import { getRelativeLocaleUrl } from 'astro:i18n';
 import LanguageSwitcher from './LanguageSwitcher.astro';
+import Snow from './Snow.astro';
 import ThemeToggle from './ThemeToggle.astro';
 import { site } from '../data/site';
 import { ui, type Lang } from '../i18n/ui';
@@ -45,8 +46,11 @@ const links = [
     </ul>
   </nav>
 
-  <div class="flex items-center gap-3 lg:mt-auto lg:justify-between lg:px-3">
+  <div class="flex items-center gap-2 sm:gap-3 lg:mt-auto lg:flex-wrap lg:justify-between lg:px-3">
     <LanguageSwitcher lang={lang} />
-    <ThemeToggle lang={lang} />
+    <div class="flex gap-1 sm:gap-2">
+      <Snow lang={lang} />
+      <ThemeToggle lang={lang} />
+    </div>
   </div>
 </header>

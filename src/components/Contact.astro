@@ -1,0 +1,87 @@
+---
+import EmailIcon from 'bootstrap-icons/icons/envelope.svg';
+import GitHubIcon from 'bootstrap-icons/icons/github.svg';
+import LinkedInIcon from 'bootstrap-icons/icons/linkedin.svg';
+import Section from './Section.astro';
+import { site } from '../data/site';
+import { ui, type Lang } from '../i18n/ui';
+
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang];
+const { email, github, linkedin } = site.contact;
+
+const links = [
+  { Icon: EmailIcon, label: t['contact.email'], text: email, href: `mailto:${email}` },
+  { Icon: GitHubIcon, label: 'GitHub', text: github, href: `https://github.com/${github}` },
+  { Icon: LinkedInIcon, label: 'LinkedIn', text: linkedin, href: `https://www.linkedin.com/in/${linkedin}` },
+].filter((link) => link.text);
+
+const field = 'mt-1 w-full rounded-lg border border-muted bg-bg px-3 py-2';
+---
+
+<Section id="contact" title={t['nav.contact']}>
+  <ul class="divide-y divide-line rounded-2xl border border-line bg-surface px-5">
+    {links.map(({ Icon, label, text, href }) => (
+      <li class="flex flex-wrap items-center gap-x-4 gap-y-1 py-4">
+        <span class="flex w-24 items-center gap-2 text-sm text-muted">
+          <Icon class="size-4 shrink-0 text-accent" aria-hidden="true" />
+          {label}
+        </span>
+        <a href={href} dir="ltr" class="break-all font-medium transition-colors hover:text-accent">{text}</a>
+        {text === email && (
+          <button
+            id="copy-email"
+            type="button"
+            data-email={email}
+            data-copied={t['contact.copied']}
+            class="ms-auto cursor-pointer rounded-lg border border-line px-3 py-1 text-sm text-muted transition-colors hover:border-accent hover:text-accent"
+          >{t['contact.copy']}</button>
+        )}
+      </li>
+    ))}
+  </ul>
+
+  {email && (
+    <form
+      id="contact-form"
+      data-email={email}
+      data-subject={t['contact.subject']}
+      class="mt-4 space-y-4 rounded-2xl border border-line bg-surface p-5"
+    >
+      <label class="block text-sm">
+        {t['contact.name']}
+        <input name="name" type="text" required autocomplete="name" dir="auto" class={field} />
+      </label>
+      <label class="block text-sm">
+        {t['contact.message']}
+        <textarea name="message" rows="5" required dir="auto" class={field}></textarea>
+      </label>
+      <button type="submit" class="cursor-pointer rounded-lg bg-accent px-4 py-2 font-medium text-bg transition-opacity hover:opacity-85">
+        {t['contact.send']}
+      </button>
+      <p class="text-sm text-muted">{t['contact.hint']}</p>
+    </form>
+  )}
+</Section>
+
+<script>
+  const copyButton = document.querySelector<HTMLButtonElement>('#copy-email');
+  copyButton?.addEventListener('click', async () => {
+    await navigator.clipboard.writeText(copyButton.dataset.email ?? '');
+    copyButton.textContent = copyButton.dataset.copied ?? '';
+  });
+
+  const form = document.querySelector<HTMLFormElement>('#contact-form');
+  form?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const data = new FormData(form);
+    const subject = `${form.dataset.subject}: ${data.get('name')}`;
+    const body = String(data.get('message')).replace(/\r?\n/g, '\r\n');
+    window.location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  });
+</script>

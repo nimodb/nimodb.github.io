@@ -12,4 +12,11 @@ const title: Record<Lang, string> = {
   fa: 'دانشجوی انفورماتیک کاربردی',
 };
 
-export const site = { name, title, photo: '/avatar.webp' };
+// Leave a value empty ('') to hide it on the site
+const contact = {
+  email: 'nsaadati277@gmail.com',
+  github: 'nimodb',
+  linkedin: 'nimasaadati',
+};
+
+export const site = { name, title, photo: '/avatar.webp', contact };

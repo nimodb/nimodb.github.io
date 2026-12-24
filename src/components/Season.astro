@@ -1,0 +1,124 @@
+---
+import LeafIcon from 'bootstrap-icons/icons/leaf.svg';
+import SnowIcon from 'bootstrap-icons/icons/snow.svg';
+import { ui, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang];
+const icons = [
+  { season: 'winter', Icon: SnowIcon, label: t['season.winter'] },
+  { season: 'autumn', Icon: LeafIcon, label: t['season.autumn'] },
+];
+---
+
+<button
+  id="season-toggle"
+  type="button"
+  hidden
+  aria-pressed="false"
+  class="cursor-pointer rounded-lg border border-line p-2 text-muted transition-colors hover:border-accent hover:text-accent aria-pressed:text-accent"
+>
+  {icons.map(({ season, Icon, label }) => (
+    <span data-season={season} data-label={label} hidden>
+      <Icon class="size-5" aria-hidden="true" />
+    </span>
+  ))}
+</button>
+
+<style is:global>
+  :root {
+    --snow-flake: #8fa9bd;
+    --snow-pile: #c9d9e6;
+    --leaf-1: #d9772b;
+    --leaf-2: #b5392d;
+    --leaf-3: #d9a21b;
+    --leaf-4: #96602f;
+    --leaf-vein: rgb(70 30 0 / 0.45);
+  }
+
+  [data-theme='dark'] {
+    --snow-flake: #ffffff;
+    --snow-pile: #eef2f6;
+    --leaf-1: #e88b3e;
+    --leaf-2: #cf5140;
+    --leaf-3: #e6b43c;
+    --leaf-4: #b07a45;
+  }
+
+  .season-sky,
+  .season-card {
+    pointer-events: none;
+  }
+
+  /* Behind the text and cards, in front of the page background */
+  .season-sky {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+  }
+
+  /* Page coordinates, so snow and leaves scroll together with their cards */
+  .season-card {
+    position: absolute;
+  }
+
+  @media print {
+    .season-sky,
+    .season-card {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  // Months count from 0: January is 0, December is 11
+  const seasons = {
+    winter: { months: [11, 0, 1], load: () => import('../seasons/winter') },
+    autumn: { months: [8, 9, 10], load: () => import('../seasons/autumn') },
+  };
+  type Name = keyof typeof seasons;
+  const names = Object.keys(seasons) as Name[];
+
+  // On the dev server, ?season=autumn shows a season at any time of the year
+  const preview = import.meta.env.DEV ? new URLSearchParams(location.search).get('season') : null;
+  const month = new Date().getMonth();
+  const current = names.find((name) => (preview ? name === preview : seasons[name].months.includes(month)));
+
+  const button = document.querySelector<HTMLButtonElement>('#season-toggle');
+  const icon = button?.querySelector<HTMLElement>(`[data-season="${current}"]`);
+  const blocked = matchMedia('(prefers-reduced-motion: reduce), (forced-colors: active)');
+  let on = false;
+  let stop: (() => void) | undefined;
+
+  async function update() {
+    if (!button || !icon || !current) return;
+    on = !blocked.matches && localStorage.getItem('season') !== 'off';
+    button.hidden = blocked.matches;
+    button.setAttribute('aria-pressed', String(on));
+    if (!on) {
+      stop?.();
+      stop = undefined;
+      return;
+    }
+    const { start } = await seasons[current].load();
+    if (on && !stop) stop = start();
+  }
+
+  if (button && icon) {
+    icon.hidden = false;
+    button.title = icon.dataset.label ?? '';
+    button.setAttribute('aria-label', button.title);
+    button.addEventListener('click', () => {
+      localStorage.setItem('season', on ? 'off' : 'on');
+      update();
+    });
+    blocked.addEventListener('change', update);
+    update();
+  }
+</script>

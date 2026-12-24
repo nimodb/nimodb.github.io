@@ -1,6 +1,8 @@
 ---
+import FlowerIcon from 'bootstrap-icons/icons/flower1.svg';
 import LeafIcon from 'bootstrap-icons/icons/leaf.svg';
 import SnowIcon from 'bootstrap-icons/icons/snow.svg';
+import SunglassesIcon from 'bootstrap-icons/icons/sunglasses.svg';
 import { ui, type Lang } from '../i18n/ui';
 
 interface Props {
@@ -11,6 +13,8 @@ const { lang } = Astro.props;
 const t = ui[lang];
 const icons = [
   { season: 'winter', Icon: SnowIcon, label: t['season.winter'] },
+  { season: 'spring', Icon: FlowerIcon, label: t['season.spring'] },
+  { season: 'summer', Icon: SunglassesIcon, label: t['season.summer'] },
   { season: 'autumn', Icon: LeafIcon, label: t['season.autumn'] },
 ];
 ---
@@ -38,6 +42,16 @@ const icons = [
     --leaf-3: #d9a21b;
     --leaf-4: #96602f;
     --leaf-vein: rgb(70 30 0 / 0.45);
+    --petal-1: #eb93ae;
+    --petal-2: #f3b9ca;
+    --flower-1: #e77a9c;
+    --flower-2: #8f8be0;
+    --flower-3: #f0a63a;
+    --flower-4: #6fa8dc;
+    --flower-center: #fff3c4;
+    --stem: #5f9e57;
+    --dandelion-fluff: #8b95a1;
+    --dandelion-seed: #7a5a38;
   }
 
   [data-theme='dark'] {
@@ -47,6 +61,16 @@ const icons = [
     --leaf-2: #cf5140;
     --leaf-3: #e6b43c;
     --leaf-4: #b07a45;
+    --petal-1: #f4b3c6;
+    --petal-2: #fbdde6;
+    --flower-1: #f095b1;
+    --flower-2: #aaa6f2;
+    --flower-3: #f6c25c;
+    --flower-4: #f7f3ee;
+    --flower-center: #e0a22e;
+    --stem: #6fae66;
+    --firefly-light: #e4f56a;
+    --firefly-body: #8a8a70;
   }
 
   .season-sky,
@@ -63,7 +87,7 @@ const icons = [
     height: 100%;
   }
 
-  /* Page coordinates, so snow and leaves scroll together with their cards */
+  /* Page coordinates, so snow, flowers and leaves scroll together with their cards */
   .season-card {
     position: absolute;
   }
@@ -80,6 +104,8 @@ const icons = [
   // Months count from 0: January is 0, December is 11
   const seasons = {
     winter: { months: [11, 0, 1], load: () => import('../seasons/winter') },
+    spring: { months: [2, 3, 4], load: () => import('../seasons/spring') },
+    summer: { months: [5, 6, 7], load: () => import('../seasons/summer') },
     autumn: { months: [8, 9, 10], load: () => import('../seasons/autumn') },
   };
   type Name = keyof typeof seasons;

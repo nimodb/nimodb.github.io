@@ -29,6 +29,8 @@ const en = {
   'switcher.label': 'Language',
   'theme.toggle': 'Switch between light and dark mode',
   'season.winter': 'Turn snow on or off',
+  'season.spring': 'Turn spring flowers on or off',
+  'season.summer': 'Turn summer animation on or off',
   'season.autumn': 'Turn falling leaves on or off',
 };
 
@@ -54,6 +56,8 @@ const de: Strings = {
   'switcher.label': 'Sprache',
   'theme.toggle': 'Zwischen hellem und dunklem Modus wechseln',
   'season.winter': 'Schnee ein- oder ausschalten',
+  'season.spring': 'Frühlingsblumen ein- oder ausschalten',
+  'season.summer': 'Sommeranimation ein- oder ausschalten',
   'season.autumn': 'Fallende Blätter ein- oder ausschalten',
 };
 
@@ -77,6 +81,8 @@ const fa: Strings = {
   'switcher.label': 'زبان',
   'theme.toggle': 'تغییر حالت روشن و تیره',
   'season.winter': 'روشن یا خاموش کردن برف',
+  'season.spring': 'روشن یا خاموش کردن گل‌های بهاری',
+  'season.summer': 'روشن یا خاموش کردن انیمیشن تابستان',
   'season.autumn': 'روشن یا خاموش کردن برگ‌ریزان',
 };
 
